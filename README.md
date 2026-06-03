@@ -1,50 +1,60 @@
-# Welcome to your Expo app 👋
+# 🎬 Movie Discovery (MovieAppFinal)
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A React Native + Expo app for discovering movies. Built with Expo Router and the
+TMDB API, with a built-in offline fallback so the app never shows a blank screen.
 
-## Get started
+## Features
 
-1. Install dependencies
+- **Home** – Trending/popular movies with poster, title, rating, release year, and a loading indicator.
+- **Search** – Real-time (debounced) search using the same movie card layout.
+- **Details** – Tap any movie to view poster, title, rating, release year, and overview, with working back navigation.
+- **Reliability** – Graceful error handling and local fallback data if TMDB is unavailable or no API key is set.
 
-   ```bash
-   npm install
-   ```
+## Project Setup
 
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+Requires Node.js 18+ and the Expo Go app on your phone (or an emulator).
 
 ```bash
-npm run reset-project
+npm install
+npx expo start
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Then scan the QR code with **Expo Go** (Android) or the Camera app (iOS),
+or press `a` / `i` / `w` for Android / iOS / web.
 
-## Learn more
+## TMDB API Setup
 
-To learn more about developing your project with Expo, look at the following resources:
+The app works out of the box using bundled fallback data. For live data:
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+1. Create a free account at https://www.themoviedb.org/.
+2. Go to **Settings → API** and request an **API Key (v3 auth)**.
+3. In the project root, create a file named `.env`:
 
-## Join the community
+   ```
+   EXPO_PUBLIC_TMDB_API_KEY=your_tmdb_api_key_here
+   ```
 
-Join our community of developers creating universal apps.
+4. Restart the dev server so the env var is picked up:
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+   ```bash
+   npx expo start -c
+   ```
+
+If the key is missing or a request fails, the app automatically uses local
+fallback movie data so it never gets stuck loading.
+
+## Project Structure
+
+```
+app/
+  (tabs)/
+    index.tsx        # Home screen (popular movies)
+    explore.tsx      # Search screen
+    _layout.tsx      # Tab navigation
+  movie/[id].tsx     # Movie detail screen
+  _layout.tsx        # Root stack navigation
+components/
+  movie-card.tsx     # Reusable movie card
+lib/
+  tmdb.ts            # TMDB API client + fallback data
+```
